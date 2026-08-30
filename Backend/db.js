@@ -1,6 +1,6 @@
 const mongoose=require("mongoose")
 
-const db_url= process.env.url
+const db_url= process.env.urls
 
 mongoose.connect(db_url)
 .then(()=>{
