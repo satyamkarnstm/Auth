@@ -3,7 +3,8 @@ const bycrypt=require("bcrypt")
 const jwt=require("jsonwebtoken")
 
 const login=(async(req,res)=>{
-    const {email,password}=req.body
+    try {
+        const {email,password}=req.body
     const errormessage="login failed; email or password not correct"
 
     const user= await UserModel.findOne({email})
@@ -30,6 +31,11 @@ const login=(async(req,res)=>{
         email,
         user:user.name
     })
+    } catch (error) {
+        res.status(500).json({
+            message: error, success: false
+        })
+    }
 
 })
 

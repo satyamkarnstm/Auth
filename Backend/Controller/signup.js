@@ -19,7 +19,7 @@ const Signup=(async(req,res)=>{
         
     } catch (error) {
         res.status(500).json({
-            message: "server side problem", success: false
+            message: error, success: false
         })
     }
 })
