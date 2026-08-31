@@ -33,7 +33,7 @@ const login=(async(req,res)=>{
     })
     } catch (error) {
         res.status(500).json({
-            message: error, success: false
+            message:"server error", success: false
         })
     }
 
